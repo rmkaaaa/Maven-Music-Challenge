@@ -11,3 +11,10 @@ def read():
     df = pd.read_csv(DATA / "spotify_history.csv")
     df["ts"] = pd.to_datetime(df.ts, utc=True)
     return df
+
+
+def clean(df):
+    if df[["spotify_track_uri", "ts", "artist_name", "ms_played"]].isna().any().any():
+        raise ValueError("Missing playback fields")
+    if df.ms_played.min() < 0:
+        raise ValueError("Negative playback time")
