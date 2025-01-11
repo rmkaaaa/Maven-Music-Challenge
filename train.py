@@ -18,3 +18,4 @@ def clean(df):
         raise ValueError("Missing playback fields")
     if df.ms_played.min() < 0:
         raise ValueError("Negative playback time")
+    return df.drop_duplicates().sort_values("ts").reset_index(drop=True)
