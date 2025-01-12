@@ -19,3 +19,8 @@ def clean(df):
     if df.ms_played.min() < 0:
         raise ValueError("Negative playback time")
     return df.drop_duplicates().sort_values("ts").reset_index(drop=True)
+
+
+def enrich(df):
+    return df.assign(year=df.ts.dt.year, hour=df.ts.dt.hour,
+                     hours=df.ms_played / 3_600_000, sustained=df.ms_played >= 30_000)
