@@ -24,3 +24,9 @@ def clean(df):
 def enrich(df):
     return df.assign(year=df.ts.dt.year, hour=df.ts.dt.hour,
                      hours=df.ms_played / 3_600_000, sustained=df.ms_played >= 30_000)
+
+
+def persist(db, df):
+    df.to_sql("plays", db, if_exists="replace", index=False)
+    db.execute("CREATE INDEX artist_year ON plays(year, artist_name)")
+    db.commit()
