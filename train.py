@@ -30,3 +30,14 @@ def persist(db, df):
     df.to_sql("plays", db, if_exists="replace", index=False)
     db.execute("CREATE INDEX artist_year ON plays(year, artist_name)")
     db.commit()
+
+
+def annual(db):
+    return pd.read_sql_query("""
+        SELECT year, count(*) AS events, round(sum(hours), 2) AS hours,
+               count(DISTINCT artist_name) AS artists,
+               count(DISTINCT spotify_track_uri) AS tracks,
+               round(avg(sustained), 4) AS sustained_share,
+               round(avg(skipped), 4) AS skip_share
+        FROM plays GROUP BY year ORDER BY year
+    """, db)
