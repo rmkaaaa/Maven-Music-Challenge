@@ -41,3 +41,11 @@ def annual(db):
                round(avg(skipped), 4) AS skip_share
         FROM plays GROUP BY year ORDER BY year
     """, db)
+
+
+def platforms(db):
+    return pd.read_sql_query("""
+        SELECT platform, count(*) AS events, round(sum(hours), 2) AS hours,
+               round(avg(sustained), 4) AS sustained_share
+        FROM plays GROUP BY platform ORDER BY hours DESC
+    """, db)
