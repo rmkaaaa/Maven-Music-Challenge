@@ -49,3 +49,18 @@ def platforms(db):
                round(avg(sustained), 4) AS sustained_share
         FROM plays GROUP BY platform ORDER BY hours DESC
     """, db)
+
+
+def favorites(db):
+    return pd.read_sql_query("""
+        WITH totals AS (
+            SELECT year, artist_name, sum(hours) AS duration
+            FROM plays GROUP BY year, artist_name
+        ), ranked AS (
+            SELECT *, row_number() OVER (
+                PARTITION BY year ORDER BY duration DESC, artist_name
+            ) AS position FROM totals
+        )
+        SELECT year, position, artist_name, round(duration, 2) AS hours
+        FROM ranked WHERE position <= 10 ORDER BY year, position
+    """, db)
