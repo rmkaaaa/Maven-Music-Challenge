@@ -64,3 +64,7 @@ def favorites(db):
         SELECT year, position, artist_name, round(duration, 2) AS hours
         FROM ranked WHERE position <= 10 ORDER BY year, position
     """, db)
+
+
+def clock(df):
+    return df.groupby("hour").hours.sum().reindex(range(24), fill_value=0)
