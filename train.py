@@ -68,3 +68,11 @@ def favorites(db):
 
 def clock(df):
     return df.groupby("hour").hours.sum().reindex(range(24), fill_value=0)
+
+
+def split(df, year):
+    past = df[df.year < year]
+    future = df[df.year == year]
+    if past.empty or future.hours.sum() <= 0:
+        raise ValueError("Unscorable year")
+    return past, future
