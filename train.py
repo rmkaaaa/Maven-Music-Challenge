@@ -76,3 +76,8 @@ def split(df, year):
     if past.empty or future.hours.sum() <= 0:
         raise ValueError("Unscorable year")
     return past, future
+
+
+def candidates(past, year):
+    artists = past.groupby("artist_name")
+    yield "events", artists.size()
