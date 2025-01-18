@@ -81,3 +81,4 @@ def split(df, year):
 def candidates(past, year):
     artists = past.groupby("artist_name")
     yield "events", artists.size()
+    yield "hours", artists.hours.sum()
