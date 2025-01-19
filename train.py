@@ -83,3 +83,5 @@ def candidates(past, year):
     yield "events", artists.size()
     yield "hours", artists.hours.sum()
     yield "sustained", artists.sustained.sum()
+    last = past[past.year == year - 1]
+    yield "last_year", last.groupby("artist_name").hours.sum()
