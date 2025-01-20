@@ -85,3 +85,8 @@ def candidates(past, year):
     yield "sustained", artists.sustained.sum()
     last = past[past.year == year - 1]
     yield "last_year", last.groupby("artist_name").hours.sum()
+    cutoff = pd.Timestamp(year=year, month=1, day=1, tz="UTC")
+    age = (cutoff - past.ts).dt.total_seconds() / 86400
+    for days in [90, 365]:
+        weighted = past.hours * np.exp2(-age / days)
+        yield f"decay_{days}", weighted.groupby(past.artist_name).sum()
