@@ -90,3 +90,8 @@ def candidates(past, year):
     for days in [90, 365]:
         weighted = past.hours * np.exp2(-age / days)
         yield f"decay_{days}", weighted.groupby(past.artist_name).sum()
+
+
+def coverage(ranking, future, k=10):
+    top = ranking.sort_values(ascending=False, kind="stable").head(k).index
+    return future.loc[future.artist_name.isin(top), "hours"].sum() / future.hours.sum()
