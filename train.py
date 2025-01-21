@@ -95,3 +95,11 @@ def candidates(past, year):
 def coverage(ranking, future, k=10):
     top = ranking.sort_values(ascending=False, kind="stable").head(k).index
     return future.loc[future.artist_name.isin(top), "hours"].sum() / future.hours.sum()
+
+
+def benchmark(df):
+    rows = {}
+    for year in range(2020, 2025):
+        past, future = split(df, year)
+        rows[year] = {name: coverage(r, future) for name, r in candidates(past, year)}
+    return pd.DataFrame(rows)
