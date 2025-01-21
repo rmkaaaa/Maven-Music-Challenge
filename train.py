@@ -107,3 +107,23 @@ def benchmark(df):
 
 def select(scores):
     return scores.loc[:, 2020:2023].mean(axis=1).idxmax()
+
+
+def plot(years, hourly):
+    import matplotlib.pyplot as plt
+
+    fig, axes = plt.subplots(1, 2, figsize=(11, 4), layout="constrained")
+    for ax, x, y, title, color in [
+        (axes[0], years.year, years.hours, "Hours by year", "#087966"),
+        (axes[1], hourly.index, hourly.values, "Hours by end time (UTC)", "#42569e"),
+    ]:
+        ax.bar(x, y, color=color)
+        ax.set_title(title, loc="left", fontweight="bold")
+        ax.spines[:].set_visible(False)
+        ax.grid(axis="y", alpha=.18)
+        ax.set_axisbelow(True)
+    axes[0].set_xticks(years.year[::2])
+    axes[1].set_xticks(range(0, 24, 3))
+    fig.suptitle("Spotify listening history   /   Jul 2013 – Dec 2024", fontsize=15)
+    fig.savefig("listening.png", dpi=135)
+    plt.close(fig)
