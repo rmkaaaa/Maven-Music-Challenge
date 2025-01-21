@@ -103,3 +103,7 @@ def benchmark(df):
         past, future = split(df, year)
         rows[year] = {name: coverage(r, future) for name, r in candidates(past, year)}
     return pd.DataFrame(rows)
+
+
+def select(scores):
+    return scores.loc[:, 2020:2023].mean(axis=1).idxmax()
