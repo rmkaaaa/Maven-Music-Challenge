@@ -13,3 +13,7 @@ class MusicTests(unittest.TestCase):
 
     def test_duplicates(self):
         self.assertEqual(len(t.clean(pd.concat([self.df] * 2))), 2)
+
+    def test_negative(self):
+        with self.assertRaises(ValueError):
+            t.clean(self.df.assign(ms_played=-1))
