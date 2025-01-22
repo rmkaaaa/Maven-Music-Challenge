@@ -127,3 +127,21 @@ def plot(years, hourly):
     fig.suptitle("Spotify listening history   /   Jul 2013 – Dec 2024", fontsize=15)
     fig.savefig("listening.png", dpi=135)
     plt.close(fig)
+
+
+def main():
+    df = enrich(clean(read()))
+    with sqlite3.connect("listening.db") as db:
+        persist(db, df)
+        years = annual(db)
+        years.to_csv("annual.csv", index=False)
+        favorites(db).to_csv("favorites.csv", index=False)
+        platforms(db).to_csv("platforms.csv", index=False)
+    plot(years, clock(df))
+    scores = benchmark(df)
+    scores.to_csv("scores.csv", float_format="%.6f")
+    print(len(df), df.hours.sum(), select(scores), scores)
+
+
+if __name__ == "__main__":
+    main()
