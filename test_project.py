@@ -17,3 +17,6 @@ class MusicTests(unittest.TestCase):
     def test_negative(self):
         with self.assertRaises(ValueError):
             t.clean(self.df.assign(ms_played=-1))
+
+    def test_threshold(self):
+        self.assertEqual(t.enrich(self.df).sustained.tolist(), [True, False])
