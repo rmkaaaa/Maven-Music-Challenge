@@ -20,3 +20,6 @@ class MusicTests(unittest.TestCase):
 
     def test_threshold(self):
         self.assertEqual(t.enrich(self.df).sustained.tolist(), [True, False])
+
+    def test_hours(self):
+        self.assertAlmostEqual(t.enrich(self.df).hours.sum(), 59 / 3600)
