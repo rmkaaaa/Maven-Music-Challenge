@@ -28,3 +28,8 @@ class MusicTests(unittest.TestCase):
         with sqlite3.connect(":memory:") as db:
             t.persist(db, t.enrich(self.df))
             self.assertEqual(t.annual(db).events.sum(), 2)
+
+    def test_split(self):
+        past, future = t.split(t.enrich(self.df), 2023)
+        for name, rank in t.candidates(past, 2023):
+            self.assertEqual(t.coverage(rank, future), 0, name)
