@@ -23,3 +23,8 @@ class MusicTests(unittest.TestCase):
 
     def test_hours(self):
         self.assertAlmostEqual(t.enrich(self.df).hours.sum(), 59 / 3600)
+
+    def test_sql(self):
+        with sqlite3.connect(":memory:") as db:
+            t.persist(db, t.enrich(self.df))
+            self.assertEqual(t.annual(db).events.sum(), 2)
