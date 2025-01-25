@@ -33,3 +33,7 @@ class MusicTests(unittest.TestCase):
         past, future = t.split(t.enrich(self.df), 2023)
         for name, rank in t.candidates(past, 2023):
             self.assertEqual(t.coverage(rank, future), 0, name)
+
+    def test_selection(self):
+        scores = pd.DataFrame({2020: [1, 0], 2023: [1, 0], 2024: [0, 10]})
+        self.assertEqual(t.select(scores), 0)
