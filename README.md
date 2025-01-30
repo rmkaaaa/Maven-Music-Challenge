@@ -15,4 +15,17 @@ The export covers July 2013 through December 15, 2024. Removing 1,185 identical 
 
 The source CSV matched two public copies after line-ending normalization ([first](https://github.com/Pruthviraj7/Spotify-Dashboard--January-Challenge), [second](https://github.com/Ruban1504/Spotify_Dashboard_Analysis)). All hours use UTC end times.
 
+## Top ten coverage
+
+For each year, rank artists using earlier plays only. Divide the year's hours spent listening to the selected ten by total hours, including new artists. [Six ranking methods](scores.csv) were compared on 2020–2023 before checking 2024.
+
+| Ranking | 2020–23 mean | 2024 |
+|---|---:|---:|
+| Event count | 20.55% | 21.02% |
+| Total hours | 21.38% | 23.19% |
+| 90-day half-life | 22.61% | 23.45% |
+| 365-day half-life | **22.91%** | 22.62% |
+
+**Итог.** На четырёх предыдущих годах выиграл вариант с периодом полураспада весов в один год. В 2024 году он уступил обычной сумме часов. Вывод относится к одному слушателю и зависит от периода наблюдения.
+
 Git author and committer dates were reconstructed retrospectively to reflect a 2025 study schedule.
