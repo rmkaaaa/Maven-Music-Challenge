@@ -28,4 +28,17 @@ For each year, rank artists using earlier plays only. Divide the year's hours sp
 
 **Итог.** На четырёх предыдущих годах выиграл вариант с периодом полураспада весов в один год. В 2024 году он уступил обычной сумме часов. Вывод относится к одному слушателю и зависит от периода наблюдения.
 
+## Reproduce
+
+Place spotify_history.csv, spotify_data_dictionary.csv under `data/`. From the repository root, use Python 3.12 in a fresh virtual environment.
+
+```sh
+python -m pip install -r requirements.txt
+shasum -a 256 -c inputs.sha256
+OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 python train.py
+python -m unittest
+```
+
+The local SQLite database and input records stay outside Git.
+
 Git author and committer dates were reconstructed retrospectively to reflect a 2025 study schedule.
